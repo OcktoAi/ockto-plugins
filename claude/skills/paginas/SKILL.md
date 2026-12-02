@@ -24,11 +24,13 @@ O conteúdo visual fica no editor da Ockto, no console (https://console.ockto.ai
 
 Publicar põe no ar o HTML já salvo no editor. O arquivo segue para o domínio, o cache é invalidado e um screenshot é pedido. Não envia HTML novo.
 
-1. `listar_dominios` (`domains:read`, só lê) lista `id`, `dominio`, `status`, `tipo` e `pronto_para_publicar`. Sem bucket, distribuição, ARN ou DNS. Não pede argumento.
-2. Escolha um domínio com `pronto_para_publicar`. `obter_dominio` (`domains:read`, só lê) lê um, pelo `dominio_id`. Esse id é o argumento `dominio_id` de `publicar_pagina`.
-3. `publicar_pagina` (`pages:publish`, destrutiva: a página vai para o ar). Exige `pagina_id` e `dominio_id`.
+1. `listar_dominios_pagina` (`pages:read`, só lê) lista os domínios da organização com `id`, `nome`, `pode_publicar` e, quando não pode, o `motivo` (aguardando o DNS, validando, com erro). Não pede argumento e só precisa de `pages:read`; `listar_dominios` (`domains:read`) traz os mesmos domínios com `status` e `tipo`.
+2. Escolha um domínio com `pode_publicar`. Para conferir o endereço antes, `verificar_caminho_pagina` (`pages:read`, só lê) recebe `dominio_id` e `caminho` (e `pagina_id`, opcional: a própria página não conta como ocupando) e devolve `disponivel`, `valido` e `ocupado_por`. Só páginas no ar reservam endereço.
+3. `publicar_pagina` (`pages:publish`, destrutiva: a página vai para o ar). Exige `pagina_id`; `dominio_id` é opcional (sem ele, vale o domínio escolhido na página).
 
-Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta descreve a página e o domínio. Domínio inexistente ou sem `pronto_para_publicar` recusa antes: use `listar_dominios` e escolha um pronto. Se a leitura do domínio for recusada, a confirmação segue e a publicação confere na hora se ele está ativo e configurado. Mostre página e domínio ao usuário e espere o ok. A segunda chamada repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
+Os nomes antigos `list_page_domains` e `check_page_path` ainda funcionam, mas use os novos.
+
+Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta descreve a página e o domínio. Domínio inexistente ou que ainda não pode publicar recusa antes, com o motivo: use `listar_dominios_pagina` e escolha um pronto. Se a leitura do domínio for recusada, a confirmação segue e a publicação confere na hora se ele está ativo e configurado. Mostre página e domínio ao usuário e espere o ok. A segunda chamada repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 
 - `despublicar_pagina` (`pages:publish`, destrutiva) tira a página do ar e remove os arquivos publicados no domínio. Exige `pagina_id`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e a URL atual, quando houver. A segunda repete o mesmo `pagina_id` com `codigo_confirmacao`. 120 segundos, uso único.
 
