@@ -48,6 +48,10 @@ Confirmação em dois passos:
 1. Chame só com `automacao_id`, sem `codigo_confirmacao`. A resposta lista os gatilhos e a quantidade de nós de agente, e devolve o código. Se o fluxo já estiver ativo, não há código.
 2. Mostre isso ao usuário. Para confirmar, chame de novo com o mesmo `automacao_id` e `codigo_confirmacao`. O código expira em 120 segundos e vale uma vez.
 
+Um fluxo ativo com alterações no rascunho não é ativado de novo: `ativar_automacao` recusa e aponta `publicar_automacao`.
+
+`publicar_automacao` (`automations:activate`, destrutiva: a versão nova passa a disparar ações externas) publica o rascunho. Ele vira a versão no ar e passa a ser o que os gatilhos executam. Na primeira vez, ativa a automação; uma pausada continua pausada; as execuções que já começaram terminam na versão delas. Use depois de `editar_automacao` ou `atualizar_automacao`. Exige `automacao_id` e `versao_rascunho` (o de `obter_automacao`: publica exatamente o rascunho lido). Confirmação em dois passos. A primeira chamada, sem `codigo_confirmacao`, mostra o que bloqueia, o que avisa, o que muda, as execuções em andamento e os créditos por execução; com bloqueio ou sem nada novo, recusa sem código. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único. O nome antigo `publish_automation` ainda funciona, mas use o novo.
+
 `desativar_automacao` (`automations:write`) põe o fluxo em `paused`. Não apaga o grafo, não rotaciona segredo e não revela token de webhook. Exige `automacao_id`. Se já estiver pausado, não grava de novo. Para voltar a `active`, use `ativar_automacao`.
 
 `reativar_automacao` (`automations:activate`, destrutiva: o fluxo volta a poder disparar e nós de agente passam a consumir crédito; o gatilho pode chamar serviço externo) tira a interdição de crédito. Não é o mesmo que `ativar_automacao` e não cria credencial. Exige `automacao_id`. Confirmação em dois passos. A primeira chamada, sem `codigo_confirmacao`, mostra o nome do fluxo, que a interdição de crédito é limpa e que os nós de agente voltam a consumir créditos. A segunda repete o mesmo `automacao_id` com `codigo_confirmacao`. 120 segundos, uso único.

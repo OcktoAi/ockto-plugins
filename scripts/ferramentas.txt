@@ -3,6 +3,7 @@ adicionar_contato_jornada
 adicionar_fonte_cerebro
 adicionar_nota_contato
 ativar_automacao
+publicar_automacao
 atualizar_automacao
 atualizar_canal_contato
 atualizar_cerebro
@@ -125,6 +126,8 @@ atualizar_formulario_externo
 excluir_formulario_externo
 listar_dominios
 obter_dominio
+listar_dominios_pagina
+verificar_caminho_pagina
 listar_pixels
 obter_pixel
 listar_servicos_pixel
