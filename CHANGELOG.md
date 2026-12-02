@@ -2,7 +2,7 @@
 
 ## 2.8.0
 
-- Ferramentas com nome em pt-BR: `publicar_automacao` (antes `publish_automation`), `listar_dominios_pagina` (antes `list_page_domains`) e `verificar_caminho_pagina` (antes `check_page_path`), com parâmetros e respostas em pt-BR (`automacao_id`, `versao_rascunho`, `dominio_id`, `caminho`, `pode_publicar`, `ocupado_por`…). Os nomes e os parâmetros antigos continuam respondendo até o próximo major.
+- Ferramentas com nome em pt-BR: `publicar_automacao` (antes `publish_automation`), `listar_dominios_pagina` (antes `list_page_domains`) e `verificar_caminho_pagina` (antes `check_page_path`), com parâmetros e respostas em pt-BR (`automacao_id`, `versao_rascunho`, `dominio_id`, `caminho`, `pode_publicar`, `ocupado_por`…). Os nomes e os parâmetros antigos continuam respondendo até o próximo major. No Claude e no ChatGPT, a permissão guardada por ferramenta ("sempre permitir") não passa para o nome novo: as três pedem aprovação de novo na primeira vez.
 - Skill `automacoes`: publicar o rascunho com `publicar_automacao`; `ativar_automacao` recusa um fluxo ativo com alterações.
 - Skill `paginas`: escolher o domínio com `listar_dominios_pagina` (só `pages:read`), conferir o endereço com `verificar_caminho_pagina`; em `publicar_pagina`, `dominio_id` é opcional.
 
