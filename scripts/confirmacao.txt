@@ -1,4 +1,5 @@
 ativar_automacao
+publicar_automacao
 desvincular_cerebro_funcionario
 excluir_automacao
 excluir_cerebro
