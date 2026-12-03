@@ -24,7 +24,7 @@ Nas listagens, `pagina` começa em 1 e `limite` tem teto 50. A resposta traz `to
 - `atualizar_etapa_jornada` (`journeys:write`) muda nome, funcionário padrão e/ou `resultado` (`resultado: null` volta a ser etapa de andamento). Exige `jornada_id` e `etapa_id`.
 - `configurar_etapa_jornada` (`journeys:write`, pode gravar webhook de saída) define o comportamento da coluna: mover automático, atraso da mensagem inicial e webhook. Exige `jornada_id` e `etapa_id`. Envie só o que muda.
 - `reordenar_etapas_jornada` (`journeys:write`) define a ordem. Exige `jornada_id` e `etapa_ids` com todas as etapas da jornada.
-- `excluir_etapa_jornada` (`journeys:delete`, destrutiva) remove a coluna. Se houver contatos, a ferramenta descreve o efeito na primeira chamada. Confirmação em dois passos com os mesmos `jornada_id` e `etapa_id` e `codigo_confirmacao`. 120 segundos, uso único.
+- `excluir_etapa_jornada` (`journeys:delete`, destrutiva) remove a coluna e o nó dela no fluxo. Com contatos na etapa, passe `mover_contatos_para` com o id de outra etapa da jornada: sem ele, a primeira chamada recusa e diz quantos contatos há. Tirar os contatos da jornada é só no console. Confirmação em dois passos com os mesmos argumentos e `codigo_confirmacao`. A resposta traz `contatos_movidos`. 120 segundos, uso único.
 
 ## Métricas da jornada
 
