@@ -69,6 +69,10 @@ Um fluxo ativo com alterações no rascunho não é ativado de novo: `ativar_aut
 
 Biblioteca de agente (`salvar_agente_biblioteca`, `atualizar_agente_biblioteca`, `excluir_agente_biblioteca`): skill `funcionarios`.
 
+## Aprovações
+
+`listar_aprovacoes` (`conversations:read`, só lê) lista as perguntas que as automações fizeram à pessoa conectada, como a tela Aprovações. Por padrão, as pendentes: pergunta, tipo de resposta (`sim_ou_nao`, `escolha` ou `texto_livre`), opções, prazo (`vence_em`), automação, passo, contato e Funcionário IA. `situacao: "fechadas"` traz as respondidas e vencidas dos últimos 30 dias, da mais nova para a mais velha, com `limite` (teto 50) e `cursor` (o `proximo_cursor` da resposta anterior). Responder uma pergunta é só no console, em Aprovações: diga isso ao usuário e não tente responder pelo MCP.
+
 ## Excluir
 
 `excluir_automacao` (`automations:delete`, destrutiva) faz exclusão lógica: o fluxo some das listagens e os gatilhos deixam de disparar. Confirmação em dois passos com o mesmo `automacao_id` e `codigo_confirmacao`. 120 segundos, uso único.
