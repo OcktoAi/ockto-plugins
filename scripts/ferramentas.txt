@@ -150,3 +150,4 @@ obter_link_direto
 criar_link_direto
 atualizar_link_direto
 excluir_link_direto
+listar_aprovacoes
