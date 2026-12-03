@@ -36,7 +36,7 @@ Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta descreve a p
 
 ## Excluir página
 
-`excluir_pagina` (`pages:delete`, destrutiva). Exige `pagina_id`. Se a página tem etapa (`etapa_id`), a etapa é apagada e os contatos que estão nela saem da jornada. O contato continua existindo. Sem etapa, nenhum contato sai. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta diz qual dos dois casos é. Mostre isso ao usuário. A segunda repete o mesmo `pagina_id` com `codigo_confirmacao`. 120 segundos, uso único.
+`excluir_pagina` (`pages:delete`, destrutiva). Exige `pagina_id`. Se a página tem etapa (`etapa_id`), a etapa é apagada junto. Com contatos nela, passe `mover_contatos_para` com o id de outra etapa da jornada (de `obter_jornada`): sem ele, a primeira chamada recusa e diz quantos contatos há. Tirar os contatos da jornada é só no console. Sem etapa, nenhum contato muda. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta diz o que acontece com a etapa e os contatos. Mostre isso ao usuário. A segunda repete os mesmos argumentos com `codigo_confirmacao`. A resposta traz `contatos_movidos`. 120 segundos, uso único.
 
 ## Formulários externos
 
@@ -50,7 +50,7 @@ O snippet não traz segredo: o envio vai para a rota pública de submit.
 
 - `atualizar_formulario_externo` (`pages:write`; URL nova pede screenshot). Exige `formulario_id` e ao menos um campo: `nome`, `url`, `texto_botao`, `redirect_url`, `incluir_email` ou `ativo`. `ativo` falso faz o formulário deixar de aceitar envios. Confirmação em dois passos. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 
-- `excluir_formulario_externo` (`pages:delete`, destrutiva). Exige `formulario_id`. Se o formulário tem etapa, a etapa é apagada e os contatos que estão nela saem da jornada. O contato continua. Sem etapa, nenhum contato sai. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta diz qual dos dois casos é. A segunda repete o mesmo `formulario_id` com `codigo_confirmacao`. 120 segundos, uso único.
+- `excluir_formulario_externo` (`pages:delete`, destrutiva). Exige `formulario_id`. Se o formulário tem etapa, a etapa é apagada junto. Com contatos nela, passe `mover_contatos_para` com o id de outra etapa da jornada: sem ele, a primeira chamada recusa e diz quantos contatos há. Tirar os contatos da jornada é só no console. Sem etapa, nenhum contato muda. Confirmação em dois passos. A segunda repete os mesmos argumentos com `codigo_confirmacao`. A resposta traz `contatos_movidos`. 120 segundos, uso único.
 
 ## Domínios
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0
+
+- `excluir_etapa_jornada`, `excluir_pagina` e `excluir_formulario_externo` aceitam `mover_contatos_para`: com contatos na etapa, eles vão para outra etapa da jornada. Sem destino, a primeira chamada recusa e diz quantos contatos há. Tirar os contatos da jornada continua só no console. A resposta traz `contatos_movidos`.
+- `listar_aprovacoes` (`conversations:read`): as perguntas das automações para você, pendentes ou fechadas. Responder continua só no console.
+- Skills `jornadas`, `paginas` e `automacoes` atualizadas.
+
 ## 2.8.0
 
 - Ferramentas com nome em pt-BR: `publicar_automacao` (antes `publish_automation`), `listar_dominios_pagina` (antes `list_page_domains`) e `verificar_caminho_pagina` (antes `check_page_path`), com parâmetros e respostas em pt-BR (`automacao_id`, `versao_rascunho`, `dominio_id`, `caminho`, `pode_publicar`, `ocupado_por`…). Os nomes e os parâmetros antigos continuam respondendo até o próximo major. No Claude e no ChatGPT, a permissão guardada por ferramenta ("sempre permitir") não passa para o nome novo: as três pedem aprovação de novo na primeira vez.
