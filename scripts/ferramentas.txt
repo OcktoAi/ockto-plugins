@@ -151,3 +151,4 @@ criar_link_direto
 atualizar_link_direto
 excluir_link_direto
 listar_aprovacoes
+definir_releitura_fonte_cerebro

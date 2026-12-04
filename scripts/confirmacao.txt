@@ -42,3 +42,4 @@ excluir_chat_bubble
 criar_link_direto
 atualizar_link_direto
 excluir_link_direto
+definir_releitura_fonte_cerebro
