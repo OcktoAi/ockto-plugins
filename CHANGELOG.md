@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.10.0
+
+- `obter_cerebro` traz, por fonte, quantos trechos ela tem, os nomes dos segredos configurados (nunca os valores) e a releitura; com `fonte_id` e `pagina_trechos`, os trechos extraídos da fonte, 10 por página.
+- `atualizar_cerebro` aceita `sinonimos`: grupos de palavras que a busca do cérebro trata como iguais.
+- `adicionar_fonte_cerebro` aceita Notion (`token_notion`, `paginas_notion`) e Google Drive (`url_arquivo`).
+- `definir_releitura_fonte_cerebro` (`assistants:write`, com confirmação): a fonte remota lê de novo sozinha todo dia, semana ou mês, cobrada como ler de novo.
+- Skill `funcionarios` atualizada.
+- Skill `automacoes`: `desativar_automacao` pede `automations:activate` e confirmação em dois passos, e aceita `cancelar_aguardando`, como no MCP.
+- O `validate.sh` confere, para cada ferramenta com confirmação, que o parágrafo dela explica o `codigo_confirmacao`.
+
 ## 2.9.0
 
 - `excluir_etapa_jornada`, `excluir_pagina` e `excluir_formulario_externo` aceitam `mover_contatos_para`: com contatos na etapa, eles vão para outra etapa da jornada. Sem destino, a primeira chamada recusa e diz quantos contatos há. Tirar os contatos da jornada continua só no console. A resposta traz `contatos_movidos`.
