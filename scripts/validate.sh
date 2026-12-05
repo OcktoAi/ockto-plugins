@@ -6,6 +6,7 @@ cd "$root"
 
 python3 - "$root" << 'PY'
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -146,6 +147,30 @@ for name in confirm:
     for path in owners:
         if "codigo_confirmacao" not in blob_by_file[path]:
             errors.append(f"{path.relative_to(root)} cita `{name}` sem explicar codigo_confirmacao")
+    # Por ferramenta, não só por arquivo: o parágrafo (ou item de lista) que cita a ferramenta, ou os seguintes até
+    # o próximo título ou a próxima ferramenta, explica a confirmação.
+    explained = False
+    for path in owners:
+        parts = re.split(r"\n\s*\n|\n(?=- )", blob_by_file[path])
+        for start, part in enumerate(parts):
+            if f"`{name}`" not in part:
+                continue
+            for index in range(start, len(parts)):
+                block = parts[index]
+                if index > start and (
+                    block.lstrip().startswith("#")
+                    or any(f"`{other}`" in block for other in catalog if other != name)
+                ):
+                    break
+                if "codigo_confirmacao" in block:
+                    explained = True
+                    break
+            if explained:
+                break
+        if explained:
+            break
+    if not explained:
+        errors.append(f"nenhum parágrafo que cita `{name}` explica codigo_confirmacao")
 
 if errors:
     print("\n".join(errors), file=sys.stderr)
