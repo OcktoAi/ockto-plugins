@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.0
+
+- `excluir_etapa_jornada`, `excluir_pagina` e `excluir_formulario_externo` aceitam `remover_contatos: true`: os contatos da etapa saem da jornada e continuam em Contatos. Pede também o escopo `contacts:delete`; a resposta traz `contatos_removidos`.
+- Skills `jornadas` e `paginas` atualizadas.
+
 ## 2.10.0
 
 - `obter_cerebro` traz, por fonte, quantos trechos ela tem, os nomes dos segredos configurados (nunca os valores) e a releitura; com `fonte_id` e `pagina_trechos`, os trechos extraídos da fonte, 10 por página.
