@@ -34,6 +34,17 @@ Exige `automacao_id`, `versao` (o campo `versao` de `obter_automacao`) e `operac
 
 Não muda status. Valor `***` em campo secreto não sobrescreve o segredo real. Se a `versao` divergir, a chamada é recusada: leia de novo com `obter_automacao`.
 
+## Gatilhos da Ockto, variáveis e repetição
+
+- **Evento da Ockto** (`product_event_trigger`) inicia o fluxo quando algo acontece na própria Ockto. `data.event` diz o quê:
+  - `contact_created`: um contato nasce;
+  - `journey_stage_entered`: um contato entra numa etapa. Exige `data.journeyId`; `data.stageIds` é opcional e vazio vale qualquer etapa;
+  - `message_received`: um contato manda mensagem. `data.channels` é opcional (`whatsapp`, `instagram`, `messenger`, `site`).
+
+  A mensagem da IA, a da equipe e a do chat interno não disparam. Cada evento dispara uma vez, até 120 por minuto por gatilho, e só depois de publicar. Os dados chegam em `{{trigger.…}}` (`contact`, e `journey`, `stage` ou `text`, conforme o evento).
+- **Variáveis da automação** ficam em `flow_data.variables`: até 50, cada uma com `name`, `type` (`text`, `number`, `boolean`, `json`) e `value`. Nos passos, use `{{vars.<nome>}}`. Elas vão com a versão ao publicar. Não guarde segredo nelas: quem lê a automação vê o valor. `obter_automacao` traz as variáveis em `grafo.variaveis`. `atualizar_automacao` sem `variables` mantém as de hoje.
+- **Repetir para cada item** (`loop`) roda os passos ligados à saída `item` uma vez por item, até 100, e depois segue pela saída `done`. Ligue com `origem_handle` `item` ou `done`. `data.items` é a lista; `data.onItemError` é `stop` (padrão) ou `continue`. Nos passos do corpo, use `{{loop.item}}`, `{{loop.index}}` e `{{loop.count}}`. O corpo fica fechado: nada dele liga a passos de fora, e Esperar, Perguntar e outro Repetir não entram. Cada passo do corpo é cobrado a cada volta. "Transformar em lista" (`for_each`) só monta a lista e não repete.
+
 ## Rascunho e substituição
 
 - `criar_automacao` (`automations:write`) exige `nome` e nasce sempre `draft`. Não aceite `status` aqui. `flow_data` é opcional (`nodes`, `edges`, `viewport`). Sem `flow_data`, o fluxo fica vazio. Se houver nó `webhook` novo, o servidor gera um token e a resposta não inclui esse valor: veja ou rotacione no console da Ockto.

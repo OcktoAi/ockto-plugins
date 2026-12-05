@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.12.0
+
+- Skill `automacoes`: o gatilho "Evento da Ockto" (`product_event_trigger`: contato criado, entrou na etapa, mensagem recebida), as variáveis da automação (`flow_data.variables` e `{{vars.<nome>}}`) e o nó "Repetir para cada item" (`loop`, com as saídas `item` e `done`).
+
 ## 2.11.0
 
 - `excluir_etapa_jornada`, `excluir_pagina` e `excluir_formulario_externo` aceitam `remover_contatos: true`: os contatos da etapa saem da jornada e continuam em Contatos. Pede também o escopo `contacts:delete`; a resposta traz `contatos_removidos`.
