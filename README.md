@@ -35,7 +35,7 @@ O escopo é um limite a mais sobre o papel do membro na organização. Não subs
 
 - OAuth 2.1 com PKCE no cliente. O access token fica no cliente, não em arquivo do plugin.
 - Não coloque `Authorization`, client secret nem bearer em `mcp.json`, `.mcp.json` ou `gemini-extension.json`.
-- Responder conversa, vincular e desvincular funcionário de canal, criar template de WhatsApp, publicar e despublicar página, criar e atualizar formulário externo, criar, atualizar e associar pixel, criar e atualizar chat bubble e link direto, ativar e reativar automação, importar contatos, sincronizar fonte, resetar mapeamento e as ferramentas de exclusão, remoção e desvínculo confirmam em dois passos quando a skill diz isso. O argumento é `codigo_confirmacao`: a primeira chamada só descreve e devolve um código; a segunda repete os mesmos argumentos com esse código. O código expira em 120 segundos e vale uma vez.
+- Responder conversa, vincular e desvincular assistente de canal, criar template de WhatsApp, publicar e despublicar página, criar e atualizar formulário externo, criar, atualizar e associar pixel, criar e atualizar chat bubble e link direto, ativar e reativar automação, importar contatos, sincronizar fonte, resetar mapeamento e as ferramentas de exclusão, remoção e desvínculo confirmam em dois passos quando a skill diz isso. O argumento é `codigo_confirmacao`: a primeira chamada só descreve e devolve um código; a segunda repete os mesmos argumentos com esse código. O código expira em 120 segundos e vale uma vez.
 - A conexão pode ser revogada na Ockto.
 
 ## Suporte

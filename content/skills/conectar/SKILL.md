@@ -46,7 +46,7 @@ Cada ferramenta exige o escopo dela. Sem esse escopo a chamada é recusada. Esco
 Estas ferramentas só leem e não devolvem credencial. `pagina` começa em 1, `limite` tem padrão 20 e teto 50. A resposta traz `total`, `pagina`, `limite` e `tem_mais`.
 
 - `listar_integracoes` (`integrations:read`) é a visão geral: canais (WhatsApp, Instagram, Messenger) e conexões de automação, com nome, provedor, status e identificador. `busca` opcional. `recorte` opcional: `canais` ou `conexoes`.
-- `listar_canais` (`integrations:read`; com status ao vivo, consulta a Meta) lista só canais de atendimento. `provedor`: `whatsapp`, `instagram`, `facebook`, `meta` (instagram e facebook), `canais` ou `todos` (padrão). O registro traz funcionário e, no WhatsApp, a jornada padrão. Com `conexao_id` e `provedor` `whatsapp` ou `todos`, o status ao vivo sai para a Graph API da Meta.
+- `listar_canais` (`integrations:read`; com status ao vivo, consulta a Meta) lista só canais de atendimento. `provedor`: `whatsapp`, `instagram`, `facebook`, `meta` (instagram e facebook), `canais` ou `todos` (padrão). O registro traz assistente e, no WhatsApp, a jornada padrão. Com `conexao_id` e `provedor` `whatsapp` ou `todos`, o status ao vivo sai para a Graph API da Meta.
 - `obter_saude_canais` (`integrations:read`) lê o status monitorado. `conexao_id` opcional restringe a uma conexão. Não força checagem externa.
 - `listar_templates_whatsapp` (`integrations:read`) lista templates armazenados de uma conexão WhatsApp. Exige `conexao_id` (de `listar_canais`). Não sincroniza com a Meta. Para buscar na Meta, use `sincronizar_templates_whatsapp`.
 - `listar_provedores_conexao` (`integrations:read`) lista o catálogo de provedores (Slack, Jira, HTTP, banco). Não devolve id de conexão já criada.
@@ -56,7 +56,7 @@ Valor mascarado `***` (ou URL `://***@`) não é o segredo. Não o reenvie para 
 
 ## Confirmação em dois passos
 
-A skill de cada ferramenta diz quando a primeira chamada só descreve. Entram aí `responder_conversa`, `vincular_funcionario_canal`, `desvincular_funcionario_canal`, `criar_template_whatsapp`, `publicar_pagina`, `despublicar_pagina`, `criar_formulario_externo`, `atualizar_formulario_externo`, `criar_pixel`, `atualizar_pixel`, `associar_pixel_jornadas`, `criar_chat_bubble`, `atualizar_chat_bubble`, `criar_link_direto`, `atualizar_link_direto`, ativar e reativar automação, importar contatos, sincronizar fonte de cérebro, resetar mapeamento de nó e as ferramentas de exclusão, remoção e desvínculo. `sincronizar_templates_whatsapp`, `criar_pagina` e `atualizar_pagina` não pedem código. O argumento `codigo_confirmacao` não entra no schema da ferramenta: o servidor acrescenta.
+A skill de cada ferramenta diz quando a primeira chamada só descreve. Entram aí `responder_conversa`, `vincular_assistente_canal`, `desvincular_assistente_canal`, `criar_template_whatsapp`, `publicar_pagina`, `despublicar_pagina`, `criar_formulario_externo`, `atualizar_formulario_externo`, `criar_pixel`, `atualizar_pixel`, `associar_pixel_jornadas`, `criar_chat_bubble`, `atualizar_chat_bubble`, `criar_link_direto`, `atualizar_link_direto`, ativar e reativar automação, importar contatos, sincronizar fonte de cérebro, resetar mapeamento de nó e as ferramentas de exclusão, remoção e desvínculo. `sincronizar_templates_whatsapp`, `criar_pagina` e `atualizar_pagina` não pedem código. O argumento `codigo_confirmacao` não entra no schema da ferramenta: o servidor acrescenta.
 
 1. Chame sem `codigo_confirmacao`. A resposta descreve o efeito e devolve um código.
 2. Mostre esse efeito ao usuário. Só então chame de novo com os mesmos argumentos e `codigo_confirmacao` igual ao código recebido.
@@ -64,19 +64,19 @@ A skill de cada ferramenta diz quando a primeira chamada só descreve. Entram a�
 
 Não invente o código e não reutilize código de outra ferramenta.
 
-## Funcionário do canal
+## Assistente do canal
 
 Estas ferramentas trocam quem atende um canal já conectado. Conectar o canal, desconectar e token ficam no console (https://console.ockto.ai).
 
-`canal` aceita `whatsapp`, `instagram`, `facebook` ou `messenger`. `messenger` é tratado como Facebook. `canal_id` é o id da conexão em `listar_integracoes` (no WhatsApp, o id da instância ou o connectionId). O `funcionario_id` sai de `listar_funcionarios`, da mesma organização. Id de outra organização, ou que a API responda 404 ou 403, recusa antes de gravar e devolve o aviso para usar `listar_funcionarios`.
+`canal` aceita `whatsapp`, `instagram`, `facebook` ou `messenger`. `messenger` é tratado como Facebook. `canal_id` é o id da conexão em `listar_integracoes` (no WhatsApp, o id da instância ou o connectionId). O `assistente_id` sai de `listar_assistentes`, da mesma organização. Id de outra organização, ou que a API responda 404 ou 403, recusa antes de gravar e devolve o aviso para usar `listar_assistentes`.
 
-- `vincular_funcionario_canal` (`integrations:write`; repetir o mesmo funcionário não acumula). Exige `canal`, `canal_id` e `funcionario_id`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta só descreve: canal (nome, identificador e id), funcionário atual e funcionário novo, e o efeito na jornada. Mostre canal, atual e novo ao usuário e espere o ok. A segunda chamada repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
+- `vincular_assistente_canal` (`integrations:write`; repetir o mesmo assistente não acumula). Exige `canal`, `canal_id` e `assistente_id`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta só descreve: canal (nome, identificador e id), assistente atual e assistente novo, e o efeito na jornada. Mostre canal, atual e novo ao usuário e espere o ok. A segunda chamada repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 
-No WhatsApp com jornada padrão, a troca da etapa WhatsApp é tentativa. Se a sincronização der certo, a etapa passa a ter o funcionário novo como responsável e é criada se não existir. Se falhar, o vínculo do canal permanece e a etapa fica para o webhook. Sem jornada padrão, nenhuma etapa muda. No Instagram e no Facebook, só muda o funcionário vinculado ao canal.
+No WhatsApp com jornada padrão, a troca da etapa WhatsApp é tentativa. Se a sincronização der certo, a etapa passa a ter o assistente novo como responsável e é criada se não existir. Se falhar, o vínculo do canal permanece e a etapa fica para o webhook. Sem jornada padrão, nenhuma etapa muda. No Instagram e no Facebook, só muda o assistente vinculado ao canal.
 
-- `desvincular_funcionario_canal` (`integrations:write`, destrutiva; repetir não acumula). Tira o funcionário de IA. Exige `canal` e `canal_id`. Não desconecta o canal. Confirmação em dois passos, no mesmo formato: a primeira chamada mostra canal, funcionário atual e o estado novo (nenhum funcionário de IA). Mostre canal, atual e novo ao usuário antes da segunda chamada, com os mesmos argumentos e `codigo_confirmacao`. 120 segundos, uso único.
+- `desvincular_assistente_canal` (`integrations:write`, destrutiva; repetir não acumula). Tira o assistente de IA. Exige `canal` e `canal_id`. Não desconecta o canal. Confirmação em dois passos, no mesmo formato: a primeira chamada mostra canal, assistente atual e o estado novo (nenhum assistente de IA). Mostre canal, atual e novo ao usuário antes da segunda chamada, com os mesmos argumentos e `codigo_confirmacao`. 120 segundos, uso único.
 
-No WhatsApp, nas mensagens novas da instância o dono da conta fica responsável e a IA não responde. Com jornada padrão, a etapa WhatsApp deixa de ter responsável de IA só se a sincronização der certo; se falhar, a etapa fica para o webhook. Sem jornada padrão, nenhuma etapa muda. No Instagram e no Facebook, nenhum funcionário de IA responde o canal e conversas novas ficam com o dono da organização.
+No WhatsApp, nas mensagens novas da instância o dono da conta fica responsável e a IA não responde. Com jornada padrão, a etapa WhatsApp deixa de ter responsável de IA só se a sincronização der certo; se falhar, a etapa fica para o webhook. Sem jornada padrão, nenhuma etapa muda. No Instagram e no Facebook, nenhum assistente de IA responde o canal e conversas novas ficam com o dono da organização.
 
 ## Templates de WhatsApp
 
@@ -96,21 +96,21 @@ Template aprovado é o caminho para falar com o cliente fora da janela de 24h. O
 
 Widgets de atendimento. Usam `integrations:read` e `integrations:write`, os mesmos escopos de canal e template. Excluir usa `integrations:delete`: quem conectou antes desse escopo não vê `excluir_chat_bubble` nem `excluir_link_direto` até reconectar e consentir de novo. Não devolvem URL de mídia assinada. A resposta não traz o código para embutir nem o endereço público: copie no console (https://console.ockto.ai). O avatar do chat bubble também fica no console.
 
-O `funcionario_id` vem de `listar_funcionarios` (skill `funcionarios`).
+O `assistente_id` vem de `listar_assistentes` (skill `assistentes`).
 
 ### Chat bubble
 
-- `listar_chat_bubbles` (`integrations:read`, só lê). Sem argumento. Cada item traz `id`, `nome`, `ativo`, `funcionario_id`, `nome_exibicao`, `tema`, `posicao`, `salvar_contato` e `dominios_permitidos`.
+- `listar_chat_bubbles` (`integrations:read`, só lê). Sem argumento. Cada item traz `id`, `nome`, `ativo`, `assistente_id`, `nome_exibicao`, `tema`, `posicao`, `salvar_contato` e `dominios_permitidos`.
 - `obter_chat_bubble` (`integrations:read`, só lê). Exige `bubble_id`.
-- `criar_chat_bubble` (`integrations:write`; cada chamada cria outro). Exige `nome` (até 200), `funcionario_id` e `nome_exibicao` (até 200). Opcionais: `mensagem_boas_vindas` (até 1000; ao enviar, a boas-vindas fica ligada), `tema` (`light` ou `dark`), `posicao` (`left` ou `right`), `salvar_contato` e `dominios_permitidos` (lista de textos dos sites em que o widget pode aparecer; não é a lista de `listar_dominios`). Sem avatar. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e o funcionário e avisa que o widget passa a poder ser embutido. Mostre isso ao usuário. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
+- `criar_chat_bubble` (`integrations:write`; cada chamada cria outro). Exige `nome` (até 200), `assistente_id` e `nome_exibicao` (até 200). Opcionais: `mensagem_boas_vindas` (até 1000; ao enviar, a boas-vindas fica ligada), `tema` (`light` ou `dark`), `posicao` (`left` ou `right`), `salvar_contato` e `dominios_permitidos` (lista de textos dos sites em que o widget pode aparecer; não é a lista de `listar_dominios`). Sem avatar. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e o assistente e avisa que o widget passa a poder ser embutido. Mostre isso ao usuário. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 - `atualizar_chat_bubble` (`integrations:write`). Exige `bubble_id` e ao menos um campo entre os de criar e `ativo`. Sem URL de mídia. Confirmação em dois passos. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 - `excluir_chat_bubble` (`integrations:delete`, destrutiva). O widget deixa de responder. Exige `bubble_id`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e avisa que o widget deixa de responder. A segunda repete o mesmo `bubble_id` com `codigo_confirmacao`. 120 segundos, uso único.
 
 ### Link direto
 
-- `listar_links_diretos` (`integrations:read`, só lê). Sem argumento. Cada item traz `id`, `nome`, `ativo`, `funcionario_id`, `salvar_contato`, `coletar_nome`, `coletar_whatsapp` e `coletar_email`.
+- `listar_links_diretos` (`integrations:read`, só lê). Sem argumento. Cada item traz `id`, `nome`, `ativo`, `assistente_id`, `salvar_contato`, `coletar_nome`, `coletar_whatsapp` e `coletar_email`.
 - `obter_link_direto` (`integrations:read`, só lê). Exige `link_id`.
-- `criar_link_direto` (`integrations:write`; cada chamada cria outro). Exige `nome` (até 200) e `funcionario_id`. Opcionais: `salvar_contato`, `coletar_nome`, `coletar_whatsapp` e `coletar_email`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e o funcionário. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
+- `criar_link_direto` (`integrations:write`; cada chamada cria outro). Exige `nome` (até 200) e `assistente_id`. Opcionais: `salvar_contato`, `coletar_nome`, `coletar_whatsapp` e `coletar_email`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e o assistente. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 - `atualizar_link_direto` (`integrations:write`). Exige `link_id` e ao menos um campo, inclusive `ativo`. Confirmação em dois passos. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 - `excluir_link_direto` (`integrations:delete`, destrutiva). O endereço deixa de abrir o chat. Exige `link_id`. Confirmação em dois passos. Sem `codigo_confirmacao` a ferramenta mostra o nome e esse efeito. A segunda repete o mesmo `link_id` com `codigo_confirmacao`. 120 segundos, uso único.
 

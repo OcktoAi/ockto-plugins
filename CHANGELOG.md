@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.13.0
+
+- "Funcionário IA" passa a se chamar "Assistente IA". A skill `funcionarios` virou `assistentes`, e as ferramentas trocaram de nome (`obter_funcionario` → `obter_assistente`, `listar_funcionarios` → `listar_assistentes`, `criar_funcionario` → `criar_assistente`…), como os parâmetros (`funcionario_id` → `assistente_id`, `funcionario_padrao_id` → `assistente_padrao_id`, `passar_para_funcionario` → `passar_para_assistente`). Os nomes antigos continuam respondendo até o próximo major. No Claude e no ChatGPT, a permissão guardada por ferramenta ("sempre permitir") não passa para o nome novo: as ferramentas renomeadas pedem aprovação de novo na primeira vez.
+
 ## 2.12.0
 
 - Skill `automacoes`: o gatilho "Evento da Ockto" (`product_event_trigger`: contato criado, entrou na etapa, mensagem recebida), as variáveis da automação (`flow_data.variables` e `{{vars.<nome>}}`) e o nó "Repetir para cada item" (`loop`, com as saídas `item` e `done`).

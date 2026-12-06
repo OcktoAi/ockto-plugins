@@ -78,11 +78,11 @@ Um fluxo ativo com alterações no rascunho não é ativado de novo: `ativar_aut
 - `salvar_amostra_no_automacao` (`automations:write`) grava o JSON de amostra de um nó para o mapeamento de variáveis. Exige `automacao_id`, `no_id` (de `obter_automacao`) e `saida` (objeto JSON, não lista). Repetir substitui a mesma amostra. A resposta não devolve o JSON. Não executa o nó.
 - `resetar_mapeamento_no_automacao` (`automations:write`, destrutiva) apaga o schema de saída e a amostra daquele nó. As variáveis derivadas somem. Exige `automacao_id` e `no_id`. Confirmação em dois passos. A primeira chamada, sem `codigo_confirmacao`, mostra o `no_id` e avisa que o mapeamento e a amostra serão apagados. A segunda repete os mesmos argumentos com `codigo_confirmacao`. 120 segundos, uso único.
 
-Biblioteca de agente (`salvar_agente_biblioteca`, `atualizar_agente_biblioteca`, `excluir_agente_biblioteca`): skill `funcionarios`.
+Biblioteca de agente (`salvar_agente_biblioteca`, `atualizar_agente_biblioteca`, `excluir_agente_biblioteca`): skill `assistentes`.
 
 ## Aprovações
 
-`listar_aprovacoes` (`conversations:read`, só lê) lista as perguntas que as automações fizeram à pessoa conectada, como a tela Aprovações. Por padrão, as pendentes: pergunta, tipo de resposta (`sim_ou_nao`, `escolha` ou `texto_livre`), opções, prazo (`vence_em`), automação, passo, contato e Funcionário IA. `situacao: "fechadas"` traz as respondidas e vencidas dos últimos 30 dias, da mais nova para a mais velha, com `limite` (teto 50) e `cursor` (o `proximo_cursor` da resposta anterior). Responder uma pergunta é só no console, em Aprovações: diga isso ao usuário e não tente responder pelo MCP.
+`listar_aprovacoes` (`conversations:read`, só lê) lista as perguntas que as automações fizeram à pessoa conectada, como a tela Aprovações. Por padrão, as pendentes: pergunta, tipo de resposta (`sim_ou_nao`, `escolha` ou `texto_livre`), opções, prazo (`vence_em`), automação, passo, contato e Assistente IA. `situacao: "fechadas"` traz as respondidas e vencidas dos últimos 30 dias, da mais nova para a mais velha, com `limite` (teto 50) e `cursor` (o `proximo_cursor` da resposta anterior). Responder uma pergunta é só no console, em Aprovações: diga isso ao usuário e não tente responder pelo MCP.
 
 ## Excluir
 
