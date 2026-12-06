@@ -11,7 +11,7 @@
     {
       "name": "ockto",
       "source": "cursor",
-      "description": "Conecta o Cursor ao MCP da Ockto para consultar e alterar contatos, jornadas, automações, funcionários de IA, cérebros, negócios, conversas e métricas da organização."
+      "description": "Conecta o Cursor ao MCP da Ockto para consultar e alterar contatos, jornadas, automações, assistentes de IA, cérebros, negócios, conversas e métricas da organização."
     }
   ]
 }
