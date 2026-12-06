@@ -9,7 +9,7 @@
     {
       "name": "ockto",
       "source": "./claude",
-      "description": "Conecta o Claude Code ao MCP da Ockto para consultar e alterar contatos, jornadas, automações, funcionários de IA, cérebros, negócios, conversas e métricas da organização."
+      "description": "Conecta o Claude Code ao MCP da Ockto para consultar e alterar contatos, jornadas, automações, assistentes de IA, cérebros, negócios, conversas e métricas da organização."
     }
   ]
 }

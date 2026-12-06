@@ -44,18 +44,18 @@ Fora da janela, pare. Texto livre não sai. O caminho é um template de WhatsApp
 Nenhuma destas envia mensagem ao cliente e nenhuma pede `codigo_confirmacao`.
 
 - `transferir_conversa_para_humano` (`conversations:write`; cada chamada grava outro histórico de responsável). Use quando uma pessoa deve assumir a conversa. Exige `conversa_id`. `usuario_id` é opcional: ausente ou vazio, assume o usuário da sessão. Para outro membro, use o `usuario_id` de `listar_membros_organizacao` (skill `organizacao`). O `id` do membro não serve aqui.
-- `transferir_conversa_para_ia` (`conversations:write`; cada chamada grava outro histórico). Use quando um funcionário de IA deve assumir. Exige `conversa_id`. `funcionario_id` é opcional: ausente, a API mantém o assistente já vinculado. Para trocar, passe o id de `listar_funcionarios`. Sem assistente vinculado e sem `funcionario_id`, a chamada é recusada.
-- `atribuir_responsavel_conversa` (`conversations:write`; cada chamada grava outro histórico). Use quando tipo e id já estão escolhidos. Exige `conversa_id`, `tipo` (`user` ou `ia`) e `responsavel_id` (os três string; `tipo` só aceita esses dois valores). `user` leva o `usuario_id` de `listar_membros_organizacao`. `ia` leva o id do funcionário. Para assumir com a própria sessão, ou manter o assistente da conversa, use a transferência correspondente.
+- `transferir_conversa_para_ia` (`conversations:write`; cada chamada grava outro histórico). Use quando um assistente de IA deve assumir. Exige `conversa_id`. `assistente_id` é opcional: ausente, a API mantém o assistente já vinculado. Para trocar, passe o id de `listar_assistentes`. Sem assistente vinculado e sem `assistente_id`, a chamada é recusada.
+- `atribuir_responsavel_conversa` (`conversations:write`; cada chamada grava outro histórico). Use quando tipo e id já estão escolhidos. Exige `conversa_id`, `tipo` (`user` ou `ia`) e `responsavel_id` (os três string; `tipo` só aceita esses dois valores). `user` leva o `usuario_id` de `listar_membros_organizacao`. `ia` leva o id do assistente. Para assumir com a própria sessão, ou manter o assistente da conversa, use a transferência correspondente.
 - `fechar_conversa` (`conversations:write`; repetir não grava de novo) arquiva (`status` `closed`). Não apaga o histórico. Exige `conversa_id`. Se já está fechada, a resposta traz `alterado` falso.
 - `reabrir_conversa` (`conversations:write`; repetir não grava de novo) devolve `status` `open`. Exige `conversa_id`. Se já está aberta, `alterado` falso. Reabrir não envia texto e não abre a janela de 24h.
 - `marcar_conversa_como_lida` (`conversations:write`; repetir não acumula) marca a leitura para o membro da sessão. Não muda responsável nem status. Exige `conversa_id`.
 
-Trocar o funcionário de IA de um canal já conectado está na skill `conectar`. Conectar e desconectar o canal ficam no console (https://console.ockto.ai).
+Trocar o assistente de IA de um canal já conectado está na skill `conectar`. Conectar e desconectar o canal ficam no console (https://console.ockto.ai).
 
 ## Métricas
 
-- `obter_metricas` (`analytics:read`, só lê) devolve contagens da organização: conversas abertas, de hoje e no total; funcionários e cérebros; mensagens da IA; série dos últimos 7 dias; ranking de volume por funcionário. Sem argumentos.
-- `obter_metricas_funcionarios` (`analytics:read`, só lê) lê métricas dos funcionários IA. Sem `funcionario_id`, o resumo da organização. Com `funcionario_id` (de `listar_funcionarios`), as métricas daquele funcionário.
+- `obter_metricas` (`analytics:read`, só lê) devolve contagens da organização: conversas abertas, de hoje e no total; assistentes e cérebros; mensagens da IA; série dos últimos 7 dias; ranking de volume por assistente. Sem argumentos.
+- `obter_metricas_assistentes` (`analytics:read`, só lê) lê métricas dos assistentes IA. Sem `assistente_id`, o resumo da organização. Com `assistente_id` (de `listar_assistentes`), as métricas daquele assistente.
 - `obter_analytics_periodo` (`analytics:read`, só lê) lê analytics de páginas no período. `recorte`: `organizacao` (padrão), `diario` ou `jornada` (exige `jornada_id`). `data_inicio` e `data_fim` são ISO 8601.
 
 Não lista nomes de jornadas, fluxos, conversas individuais nem canais. Para isso use `listar_jornadas`, `listar_automacoes`, `listar_conversas` ou `listar_integracoes`. Métricas de uma jornada: `obter_metricas_jornada` (skill `jornadas`).
