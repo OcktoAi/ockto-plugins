@@ -11,10 +11,10 @@ Nas listagens, `pagina` começa em 1 e `limite` tem teto 50. A resposta traz `to
 
 ## Jornada
 
-- `listar_jornadas` (`journeys:read`, só lê) lista nome e status. Filtros opcionais: `busca`, `status` (`draft`, `published`, `archived`). `pagina` e `limite` (padrão 30, teto 50).
+- `listar_jornadas` (`journeys:read`, só lê) lista nome, status e `negocio_id`. Filtros opcionais: `busca`, `status` (`draft`, `published`, `archived`) e `negocio_id` (id de `listar_negocios`, ou `nenhum` para as sem Negócio). `pagina` e `limite` (padrão 30, teto 50).
 - `obter_jornada` (`journeys:read`, só lê) devolve a jornada e a contagem de contatos em cada etapa. É a fonte de `jornada_id` e do id de cada coluna. Contatos: `listar_contatos_da_jornada`. Config de uma etapa: `obter_etapa`. Métricas: `obter_metricas_jornada`.
-- `criar_jornada` (`journeys:write`) exige `nome`. Descrição, categoria, plataforma de checkout e objetivo são opcionais.
-- `atualizar_jornada` (`journeys:write`) altera só os campos enviados. Exige `jornada_id`.
+- `criar_jornada` (`journeys:write`) exige `nome`. Descrição, categoria, plataforma de checkout, objetivo e o Negócio (`negocio_id`) são opcionais.
+- `atualizar_jornada` (`journeys:write`) altera só os campos enviados. Exige `jornada_id`. `negocio_id: null` tira a jornada do Negócio.
 - `excluir_jornada` (`journeys:delete`, destrutiva) apaga a jornada de forma permanente, com etapas, páginas, webhooks e o vínculo dos contatos. Confirmação em dois passos: a primeira chamada, sem `codigo_confirmacao`, só descreve; a segunda repete o mesmo `jornada_id` com `codigo_confirmacao`. O código expira em 120 segundos e vale uma vez.
 
 ## Etapas

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.14.0
+
+- "Link direto" passa a se chamar "Chat direto". As ferramentas trocaram de nome (`listar_links_diretos` → `listar_chats_diretos`, `obter_link_direto` → `obter_chat_direto`, `criar_link_direto` → `criar_chat_direto`, `atualizar_link_direto` → `atualizar_chat_direto`, `excluir_link_direto` → `excluir_chat_direto`), e o parâmetro `link_id` virou `chat_direto_id`. Os nomes antigos continuam respondendo até o próximo major. No Claude e no ChatGPT, as ferramentas renomeadas pedem aprovação de novo na primeira vez.
+- `criar_jornada` e `atualizar_jornada` aceitam `negocio_id`, e `listar_jornadas` e `listar_automacoes` filtram por ele (`nenhum` lista os sem Negócio).
+
 ## 2.13.0
 
 - "Funcionário IA" passa a se chamar "Assistente IA". A skill `funcionarios` virou `assistentes`, e as ferramentas trocaram de nome (`obter_funcionario` → `obter_assistente`, `listar_funcionarios` → `listar_assistentes`, `criar_funcionario` → `criar_assistente`…), como os parâmetros (`funcionario_id` → `assistente_id`, `funcionario_padrao_id` → `assistente_padrao_id`, `passar_para_funcionario` → `passar_para_assistente`). Os nomes antigos continuam respondendo até o próximo major. No Claude e no ChatGPT, a permissão guardada por ferramenta ("sempre permitir") não passa para o nome novo: as ferramentas renomeadas pedem aprovação de novo na primeira vez.
