@@ -20,7 +20,7 @@ Sem o plugin, o mesmo servidor entra em Customize como MCP remoto, com a URL aci
 
 ## Skills
 
-- `conectar` — OAuth, escopos, assistente do canal, templates, chat bubble e link direto
+- `conectar` — OAuth, escopos, assistente do canal, templates, chat bubble e chat direto
 - `contatos` — contatos, canais e notas, e os contatos nas jornadas
 - `jornadas` — jornadas e etapas
 - `paginas` — páginas, formulários externos e domínios
