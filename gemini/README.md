@@ -41,7 +41,7 @@ gemini mcp add --transport http ockto https://mcp.ockto.ai/mcp
 
 ## Skills
 
-- `conectar` — OAuth, escopos, assistente do canal, templates, chat bubble e link direto
+- `conectar` — OAuth, escopos, assistente do canal, templates, chat bubble e chat direto
 - `contatos` — contatos, canais e notas, e os contatos nas jornadas
 - `jornadas` — jornadas e etapas
 - `paginas` — páginas, formulários externos e domínios

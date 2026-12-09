@@ -11,7 +11,7 @@ Em `listar_automacoes` e `listar_gatilhos_automacao`, `pagina` começa em 1, `li
 
 ## Leitura
 
-- `listar_automacoes` (`automations:read`, só lê) lista os fluxos. Filtros opcionais: `busca`, `status` (`draft`, `active`, `paused`). `pagina` e `limite` (padrão 20, teto 50).
+- `listar_automacoes` (`automations:read`, só lê) lista os fluxos. Filtros opcionais: `busca`, `status` (`draft`, `active`, `paused`) e `negocio_id` (id de `listar_negocios`, ou `nenhum` para os sem Negócio). `pagina` e `limite` (padrão 20, teto 50).
 - `obter_automacao` (`automations:read`, só lê) devolve status, `versao` (updatedAt) e o grafo: nós com `data` e posição, ligações e viewport. Exige `automacao_id`. `pagina_nos` e `limite_nos` (teto 50) paginam os nós quando a resposta traz `tem_mais_nos`. Token, senha, header de auth e chave vêm como `***`. Não reenvie `***` nem URL `://***@`.
 - `listar_tipos_no_automacao` (`automations:read`, só lê) lista os `type` válidos. Consulte antes de `criar_automacao`, `editar_automacao` ou `atualizar_automacao`. Sem argumentos.
 - `listar_gatilhos_automacao` (`automations:read`, só lê) lista gatilhos de um fluxo: tipo, caminho, modo de auth, prévia do segredo (nunca o token), cron e checkout. Exige `automacao_id`. `pagina` e `limite` (padrão 20, teto 50).

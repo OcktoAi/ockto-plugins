@@ -39,7 +39,7 @@ O developer mode depende do plano e da política do workspace. Em workspace, o a
 
 ## Skills
 
-- `conectar` — OAuth, escopos, assistente do canal, templates, chat bubble e link direto
+- `conectar` — OAuth, escopos, assistente do canal, templates, chat bubble e chat direto
 - `contatos` — contatos, canais e notas, e os contatos nas jornadas
 - `jornadas` — jornadas e etapas
 - `paginas` — páginas, formulários externos e domínios

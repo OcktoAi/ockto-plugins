@@ -39,8 +39,8 @@ desassociar_pixel_jornada
 criar_chat_bubble
 atualizar_chat_bubble
 excluir_chat_bubble
-criar_link_direto
-atualizar_link_direto
-excluir_link_direto
+criar_chat_direto
+atualizar_chat_direto
+excluir_chat_direto
 definir_releitura_fonte_cerebro
 desativar_automacao
