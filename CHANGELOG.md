@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.15.1
+
+- Contatos: a skill cita a coluna `marketingConsent` de `importar_contatos` ("sim" registra o consentimento de marketing, "não" descadastra).
+
 ## 2.15.0
 
 - Negócios: `criar_negocio` e `atualizar_negocio` aceitam `redes_sociais` (o link do perfil no Instagram, Facebook, LinkedIn, TikTok, YouTube e X, ou `@usuario` no Instagram, TikTok e X) e `documento` (CNPJ, CPF ou outro). `obter_negocio` devolve os dois.
