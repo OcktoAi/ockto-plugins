@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.15.0
+
+- Negócios: `criar_negocio` e `atualizar_negocio` aceitam `redes_sociais` (o link do perfil no Instagram, Facebook, LinkedIn, TikTok, YouTube e X, ou `@usuario` no Instagram, TikTok e X) e `documento` (CNPJ, CPF ou outro). `obter_negocio` devolve os dois.
+- Cérebros: `listar_cerebros` filtra por `negocio_id`. A fonte de imagem, como documento e áudio, só se envia pelo console.
+- Contatos: `listar_contatos` filtra por `marketing` (`descadastrado`, `consentiu`, `sem_registro`), e o contato traz a situação de marketing. Descadastro, consentimento e campanhas ficam no console.
+- Automações: a skill cita os nós Contato e Jornada e o limite de mensagens fora do assunto do Perguntar.
+
 ## 2.14.0
 
 - "Link direto" passa a se chamar "Chat direto". As ferramentas trocaram de nome (`listar_links_diretos` → `listar_chats_diretos`, `obter_link_direto` → `obter_chat_direto`, `criar_link_direto` → `criar_chat_direto`, `atualizar_link_direto` → `atualizar_chat_direto`, `excluir_link_direto` → `excluir_chat_direto`), e o parâmetro `link_id` virou `chat_direto_id`. Os nomes antigos continuam respondendo até o próximo major. No Claude e no ChatGPT, as ferramentas renomeadas pedem aprovação de novo na primeira vez.

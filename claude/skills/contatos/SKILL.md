@@ -11,8 +11,9 @@ Nas listagens, `pagina` começa em 1 e `limite` tem teto 50. A resposta traz `to
 
 ## Contatos
 
-- `listar_contatos` (`contacts:read`, só lê) lista ou busca. Filtros opcionais: `busca`, `canal` (`whatsapp`, `instagram`, `messenger`), `etapa_id` (columnId de `obter_jornada`), `data_inicio` e `data_fim` (ISO 8601) com `campo_data` (`created_at` ou `updated_at`), `ordenar_por` (`name`, `created_at`, `last_activity`) e `ordem` (`asc` ou `desc`). `pagina` e `limite` (padrão 20, teto 50).
-- `obter_contato` (`contacts:read`, só lê) lê um contato por `contato_id`: canais, atributos e vínculos. Notas, timeline, memórias e conversas têm ferramenta própria abaixo.
+- `listar_contatos` (`contacts:read`, só lê) lista ou busca. Filtros opcionais: `busca`, `canal` (`whatsapp`, `instagram`, `messenger`), `etapa_id` (columnId de `obter_jornada`), `data_inicio` e `data_fim` (ISO 8601) com `campo_data` (`created_at` ou `updated_at`), `ordenar_por` (`name`, `created_at`, `last_activity`), `ordem` (`asc` ou `desc`) e `marketing` (`descadastrado`: pediu para não receber; `consentiu`: aceitou e não está descadastrado; `sem_registro`). `pagina` e `limite` (padrão 20, teto 50). Cada contato traz `marketing`, com `descadastradoEm` e `consentimentoEm`.
+- `obter_contato` (`contacts:read`, só lê) lê um contato por `contato_id`: canais, atributos, vínculos e `marketing`.
+- Descadastrar, registrar consentimento e enviar campanhas não têm ferramenta: ficam no console (ficha do contato, Contatos e Campanhas) e no próprio WhatsApp, pelas palavras de descadastro. Quem se descadastrou não recebe modelo de marketing por nenhum caminho; a conversa e os modelos de utilidade continuam. Notas, timeline, memórias e conversas têm ferramenta própria abaixo.
 - `criar_contato` (`contacts:write`) cria o contato. Com `jornada_id` e `coluna_id` (de `obter_jornada`), ele já nasce nessa etapa e pode disparar as automações dela, como template de WhatsApp. `canal`, `canal_identificador`, `campos_personalizados` e `utm` só valem nesse caso. `ref` é a referência de rastreio da campanha.
 - `atualizar_contato` (`contacts:write`) altera só os campos enviados. Exige `contato_id`.
 - `adicionar_nota_contato` (`contacts:write`) acrescenta uma nota na linha do tempo. Exige `contato_id` e `nota`.
