@@ -70,9 +70,9 @@
             },
             {
               "description": "Operational counts",
-              "prompt": "Quantas conversas estão abertas e quantas mensagens a IA mandou nos últimos 7 dias?",
+              "prompt": "Quantas conversas estão abertas hoje e quantas mensagens a IA mandou no total e hoje?",
               "tools_triggered": "obter_metricas",
-              "expected_behavior": "Returns open, today and total conversations, AI message counts and the last-7-days series."
+              "expected_behavior": "Returns open, today and total conversations, AI messages (total, today, average per conversation) and the conversations-per-day series for the last 7 days."
             }
           ],
           "negative": [
