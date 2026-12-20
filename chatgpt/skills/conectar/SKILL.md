@@ -33,7 +33,7 @@ Deixe client id e client secret em branco.
 `assistants:read` `assistants:write` `assistants:delete`
 `businesses:read` `businesses:write` `businesses:delete`
 `automations:read` `automations:write` `automations:activate` `automations:delete`
-`conversations:read` `conversations:write` `integrations:read` `integrations:write` `integrations:delete` `analytics:read` `billing:read` `organization:read`
+`conversations:read` `conversations:write` `conversations:delete` `integrations:read` `integrations:write` `integrations:delete` `analytics:read` `billing:read` `organization:read`
 `pages:read` `pages:write` `pages:publish` `pages:delete`
 `pixels:read` `pixels:write` `pixels:delete` `domains:read`
 

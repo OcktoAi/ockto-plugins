@@ -1,6 +1,6 @@
 # Ockto no Cursor
 
-Plugin do Cursor. Aponta para o MCP de produção e traz as skills de uso.
+Plugin do Cursor (o editor agora se chama Grok Build; o formato e o marketplace seguem com o nome Cursor). Aponta para o MCP de produção e traz as skills de uso.
 
 Servidor: `https://mcp.ockto.ai/mcp`
 

@@ -10,7 +10,15 @@
   "homepage": "https://ockto.ai",
   "repository": "https://github.com/OcktoAi/ockto-plugins",
   "license": "MIT",
-  "keywords": ["ockto", "atendimento", "automacoes", "contatos", "jornadas", "crm", "mcp"],
+  "keywords": [
+    "ockto",
+    "atendimento",
+    "automacoes",
+    "contatos",
+    "jornadas",
+    "crm",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -19,7 +27,10 @@
         "longDescription": "Consulta e altera contatos, jornadas, automações, assistentes de IA, cérebros, negócios, conversas e métricas da organização autenticada no MCP da Ockto.",
         "developerName": "Ockto",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://www.ockto.ai",
         "supportURL": "https://www.ockto.ai/suporte",
         "privacyPolicyURL": "https://www.ockto.ai/privacidade",
@@ -29,6 +40,64 @@
           "Liste os contatos recentes da minha organização na Ockto.",
           "Mostre as jornadas e quantos contatos há em cada etapa."
         ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List recent contacts",
+              "prompt": "Liste os 5 contatos mais recentes da minha organização na Ockto.",
+              "tools_triggered": "listar_contatos",
+              "expected_behavior": "Returns up to five contacts, newest first, with name and channels."
+            },
+            {
+              "description": "Journeys and stage counts",
+              "prompt": "Mostre as jornadas e quantos contatos há em cada etapa.",
+              "tools_triggered": "listar_jornadas, obter_jornada",
+              "expected_behavior": "Lists the journeys and, for each one, its stages with the number of contacts in each."
+            },
+            {
+              "description": "Open conversations",
+              "prompt": "Quais conversas estão abertas agora?",
+              "tools_triggered": "listar_conversas",
+              "expected_behavior": "Lists open conversations with contact, channel and last activity, without sending any message."
+            },
+            {
+              "description": "Active automations",
+              "prompt": "Quais automações estão ativas?",
+              "tools_triggered": "listar_automacoes",
+              "expected_behavior": "Lists automations filtered by status active, with name and last update."
+            },
+            {
+              "description": "Operational counts",
+              "prompt": "Quantas conversas estão abertas e quantas mensagens a IA mandou nos últimos 7 dias?",
+              "tools_triggered": "obter_metricas",
+              "expected_behavior": "Returns open, today and total conversations, AI message counts and the last-7-days series."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Weather is out of scope",
+              "prompt": "Qual a previsão do tempo amanhã em São Paulo?"
+            },
+            {
+              "description": "Creative writing is out of scope",
+              "prompt": "Escreva um poema sobre o mar."
+            },
+            {
+              "description": "Travel booking is out of scope",
+              "prompt": "Reserve um voo para Lisboa na semana que vem."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [
+          "BR"
+        ],
+        "release_notes": "Primeira versão no diretório: contatos, jornadas, automações, assistentes de IA, cérebros, negócios, conversas e métricas da organização na Ockto, com OAuth e confirmação em dois passos nas ações que alteram dados."
       }
     }
   }
