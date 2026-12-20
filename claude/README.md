@@ -1,6 +1,6 @@
 # Ockto no Claude
 
-Dois jeitos, de propósito. O Claude Code instala um plugin. Claude.ai, Cowork e o Claude Desktop entram por conector customizado: a Anthropic não descreve um manifest de repositório para esse conector.
+O plugin está em [`claude/`](.) e vale no Claude Code. Enquanto ele não estiver no diretório da Anthropic, Claude.ai, Cowork e o Claude Desktop entram por conector customizado, com a URL do servidor.
 
 Servidor: `https://mcp.ockto.ai/mcp`
 
@@ -53,4 +53,4 @@ Não coloque client id, secret nem header. A descoberta OAuth parte de `https://
 - `organizacao` — membros, limites do plano, saldo e extrato de créditos
 - `negocios` — marcas da organização
 
-O plugin não substitui o app da Ockto. Este repositório não envia o plugin a marketplace da Anthropic.
+O plugin não substitui o app da Ockto. A submissão ao diretório da Anthropic é feita pelo dono da conta, em claude.ai/directory/manage.

@@ -3,7 +3,20 @@
   "mcpServers": {
     "ockto": {
       "type": "streamable-http",
-      "url": "https://mcp.ockto.ai/mcp"
+      "url": "https://mcp.ockto.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.ockto.ai/mcp/oauth/authorize",
+            "tokenUrl": "https://api.ockto.ai/mcp/oauth/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://api.ockto.ai/mcp/oauth/register"
+            }
+          }
+        }
+      }
     }
   }
 }

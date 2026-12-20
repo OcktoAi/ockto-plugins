@@ -116,6 +116,8 @@ if chatgpt_plugin and chatgpt_plugin.get("$schema") != "https://agent-plugins.or
     errors.append("chatgpt/plugin.json: $schema divergente do Agent Plugins 1.0.0")
 
 forbidden = "https://api.ockto.ai/mcp"
+# O endereço antigo do MCP. As rotas OAuth do Authorization Server (`/mcp/oauth/...`) são outra coisa e podem aparecer.
+forbidden_re = re.compile(r"https://api\.ockto\.ai/mcp(?!/oauth/)")
 skip_scan = {Path("scripts/validate.sh"), Path("CHANGELOG.md")}
 for path in root.rglob("*"):
     if not path.is_file() or ".git" in path.parts:
@@ -124,7 +126,7 @@ for path in root.rglob("*"):
     if path.suffix == ".png" or rel in skip_scan:
         continue
     text = path.read_text(encoding="utf-8", errors="replace")
-    if forbidden in text:
+    if forbidden_re.search(text):
         errors.append(f"{rel}: ainda aponta para {forbidden}")
     for needle in ("client_secret", "clientSecret", '"Authorization"', "Bearer "):
         if needle in text:
