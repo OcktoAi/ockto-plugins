@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.15.2
+
+- Contatos: a skill explica o contato do WhatsApp sem telefone (nome de usuário do WhatsApp), que aparece com `@usuario` ou um código da Meta no canal.
+
 ## 2.15.1
 
 - Contatos: a skill cita a coluna `marketingConsent` de `importar_contatos` ("sim" registra o consentimento de marketing, "não" descadastra).
