@@ -26,6 +26,7 @@ Nas listagens, `pagina` começa em 1 e `limite` tem teto 50. A resposta traz `to
 
 ## Canais
 
+- Um contato do WhatsApp pode não ter telefone: quem adotou o nome de usuário do WhatsApp aparece com `telefone` vazio e o canal `whatsapp` com o identificador `@usuario` (ou, sem nome de usuário, um código da Meta como `BR.…`). Não é erro e não precisa pedir o número: a conversa e as respostas funcionam igual. Para cadastrar ou trocar o canal à mão, use o número de telefone; o `@usuario` não serve como identificador.
 - `adicionar_canal_contato` (`contacts:write`) adiciona WhatsApp, Instagram ou Messenger. Exige `contato_id`, `canal` e `identificador`.
 - `atualizar_canal_contato` (`contacts:write`) altera identificador ou status de um canal. Exige `contato_id` e `canal_id`.
 - `remover_canal_contato` (`contacts:delete`, destrutiva) tira o canal do contato. Confirmação em dois passos: a primeira chamada, sem `codigo_confirmacao`, só descreve e devolve o código; a segunda repete os mesmos argumentos (`contato_id`, `canal_id`) com `codigo_confirmacao`. O código expira em 120 segundos e vale uma vez.
